@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pet Care - Ajuste Fino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* [TEU CSS ORIGINAL MANTIDO] */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(-45deg, #e0f2f1, #b2dfdb, #e8f5e9, #f1f8e9);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .chat-card {
+            width: 95%;
+            max-width: 400px;
+            height: 92vh;
+            max-height: 680px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #80cbc4;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .bot-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #b2dfdb;
+            padding-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .bot-avatar {
+            width: 45px;
+            height: 45px;
+            background: #4db6ac;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .typing-container {
+            animation: exitLeft 0.6s ease-in forwards;
+            animation-delay: 3.5s;
+        }
+
+        .message {
+            background: #f1f8e9;
+            color: #2e7d32;
+            padding: 12px 18px;
+            border-radius: 15px 15px 15px 5px;
+            font-size: 15px;
+            font-weight: 700;
+            width: fit-content;
+            border: 1px solid #c8e6c9;
+        }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #4db6ac;
+            display: inline-block;
+            animation: typing 2s steps(30, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #4db6ac } }
+
+        .video-wrapper {
+            width: calc(100% - 40px);
+            border: 3px solid #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            opacity: 0;
+            position: absolute;
+            top: 85px; 
+            left: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: enterRight 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 4.2s;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+        }
+
+        .buttons-area {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 16px;
+            color: white;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: popUpPet 0.5s forwards;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .btn-link i {
+            font-size: 20px;
+            margin-right: 12px;
+        }
+
+        .btn-loja { background: #2e7d32; animation-delay: 1s; }
+        .btn-insta { background: #e91e63; animation-delay: 1.3s; }
+        .btn-yt { background: #f44336; animation-delay: 1.6s; }
+        .btn-face { background: #2196f3; animation-delay: 1.9s; }
+
+        .btn-link:active {
+            transform: scale(0.95);
+            box-shadow: none;
+        }
+
+        @keyframes exitLeft { to { opacity: 0; transform: translateX(-120%); } }
+        @keyframes enterRight { from { opacity: 0; transform: translateX(120%); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes popUpPet { to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="chat-card">
+        <div class="bot-header">
+            <div class="bot-avatar"><i class="fas fa-paw"></i></div>
+            <div>
+                <strong style="display: block; color: #00796b; font-size: 18px;">Pet Care Bot</strong>
+                <small style="color: #4caf50; font-weight: bold;">● Online Agora</small>
+            </div>
+        </div>
+
+        <div class="typing-container">
+            <div class="message">
+                <span class="typing">Bem-vindo à nossa Pet Shop! 🐾</span>
+            </div>
+        </div>
+
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/beK1LIsgh_s" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <div class="buttons-area">
+            <a href="#" class="btn-link btn-loja">
+                <i class="fas fa-shopping-cart"></i> MINHA LOJA
+            </a>
+            <a href="#" class="btn-link btn-insta">
+                <i class="fab fa-instagram"></i> INSTAGRAM
+            </a>
+            <a href="#" class="btn-link btn-yt">
+                <i class="fab fa-youtube"></i> YOUTUBE
+            </a>
+            <a href="#" class="btn-link btn-face">
+                <i class="fab fa-facebook"></i> FACEBOOK
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Definição dos sons
+        // Nota: Alguns browsers bloqueiam som automático sem interação. 
+        // O ideal é que o som toque após o primeiro clique do utilizador.
+        const typeSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3');
+        const transitionSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2017/2017-preview.mp3');
+        
+        typeSound.volume = 0.5;
+        transitionSound.volume = 0.4;
+
+        // 2. Função para iniciar os sons em sincronia com o CSS
+        window.addEventListener('load', () => {
+            // Som de digitação começa imediatamente (0s)
+            typeSound.play().catch(e => console.log("Audio aguardando interação"));
+            
+            // Para o som de digitação após 2 segundos (tempo da animação 'typing')
+            setTimeout(() => {
+                typeSound.pause();
+            }, 2000);
+
+            // Som de transição começa quando o vídeo entra (aprox 4.2s conforme teu CSS)
+            setTimeout(() => {
+                transitionSound.play().catch(e => {});
+            }, 4200);
+        });
+    </script>
+
+</body>
+</html>
